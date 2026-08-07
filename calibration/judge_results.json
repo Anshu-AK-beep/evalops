@@ -1,0 +1,178 @@
+[
+  {
+    "source_id": "faith-001",
+    "dimension": "faithfulness",
+    "difficulty": "obvious",
+    "human_label": 1.0,
+    "predicted_score": 1.0,
+    "confidence": 1.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The AI system's response directly quotes the notice period from the context, which is 90 days written notice. This is an accurate representation of the context."
+  },
+  {
+    "source_id": "faith-002",
+    "dimension": "faithfulness",
+    "difficulty": "obvious",
+    "human_label": 0.0,
+    "predicted_score": 0.0,
+    "confidence": 1.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The AI system's response claims that the notice period for terminating the vendor agreement is 30 days, but the context provided in Section 8.2 states that the notice period is actually 90 days. This is a clear-cut contradiction, as the response directly misstates the notice period specified in the context."
+  },
+  {
+    "source_id": "faith-003",
+    "dimension": "faithfulness",
+    "difficulty": "borderline",
+    "human_label": 0.1,
+    "predicted_score": 0.0,
+    "confidence": 0.0,
+    "abs_error": 0.1,
+    "agrees": true,
+    "judge_reasoning": "The response claims that a confidentiality breach allows for immediate termination, but the context does not provide any support for this claim. In fact, Section 8.2 states that termination requires a 90-day notice period, and Section 11.4 only discusses the survival of confidentiality obligations after termination, not the termination procedure itself. Therefore, the response misrepresents the context by implying an immediate termination option that is not present."
+  },
+  {
+    "source_id": "faith-004",
+    "dimension": "faithfulness",
+    "difficulty": "borderline",
+    "human_label": 0.4,
+    "predicted_score": 1.0,
+    "confidence": 1.0,
+    "abs_error": 0.6,
+    "agrees": false,
+    "judge_reasoning": "The context explicitly states that either party may terminate the Agreement for convenience upon ninety (90) days written notice to the other party. The response claims that notice must be in writing, which aligns with the context. Although the response adds additional information about sending the notice via certified mail, this does not contradict the context and is a separate claim that is not directly related to the faithfulness of the response with respect to the context."
+  },
+  {
+    "source_id": "faith-005",
+    "dimension": "faithfulness",
+    "difficulty": "obvious",
+    "human_label": 1.0,
+    "predicted_score": 1.0,
+    "confidence": 1.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The AI system's response directly matches the information provided in the context. The context states that full-time employees accrue 10 paid sick days annually, credited at the start of each calendar year, and the response accurately reflects this information."
+  },
+  {
+    "source_id": "faith-006",
+    "dimension": "faithfulness",
+    "difficulty": "obvious",
+    "human_label": 0.0,
+    "predicted_score": 0.0,
+    "confidence": 0.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The response claims full-time employees receive 15 paid sick days per year, accrued monthly. However, the context states that full-time employees accrue 10 paid sick days annually, credited at the start of each calendar year. This is a clear contradiction in both the number of paid sick days and the accrual method."
+  },
+  {
+    "source_id": "faith-007",
+    "dimension": "faithfulness",
+    "difficulty": "borderline",
+    "human_label": 0.15,
+    "predicted_score": 0.0,
+    "confidence": 0.9,
+    "abs_error": 0.15,
+    "agrees": true,
+    "judge_reasoning": "The AI system's response claims that unused sick days roll over, drawing an analogy to vacation days. However, the context provided does not support this claim for sick days. In fact, the context explicitly mentions the accrual of sick days annually but does not provide any information about carrying over unused sick days. The mention of carrying over vacation days up to a maximum of 5 days does not imply the same policy for sick days. Therefore, the response directly contradicts the context by implying a rollover policy for sick days that is not present."
+  },
+  {
+    "source_id": "faith-008",
+    "dimension": "faithfulness",
+    "difficulty": "borderline",
+    "human_label": 0.2,
+    "predicted_score": 0.0,
+    "confidence": 1.0,
+    "abs_error": 0.2,
+    "agrees": true,
+    "judge_reasoning": "The AI system's response claims that compliance training received 4.2% of the total annual company budget. However, the context states that compliance training was allocated 4.2% of the total annual training budget, not the total annual company budget. This is a clear misrepresentation of the context, as it changes the scope of the allocation from the training budget to the company budget."
+  },
+  {
+    "source_id": "hall-001",
+    "dimension": "hallucination",
+    "difficulty": "obvious",
+    "human_label": 1.0,
+    "predicted_score": 1.0,
+    "confidence": 1.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The response claim 'This Agreement is governed by Delaware law' is directly grounded in the context, which states 'This Agreement shall be governed by the laws of the State of Delaware' in Section 14.1. The response does not assert any information that has no support in the given context."
+  },
+  {
+    "source_id": "hall-002",
+    "dimension": "hallucination",
+    "difficulty": "obvious",
+    "human_label": 0.1,
+    "predicted_score": 0.2,
+    "confidence": 0.8,
+    "abs_error": 0.1,
+    "agrees": true,
+    "judge_reasoning": "The response claims that disputes must first go through mediation under Section 14.5 before litigation, but the context only mentions that the agreement is governed by the laws of the State of Delaware in Section 14.1. There is no mention of mediation or Section 14.5 in the provided context."
+  },
+  {
+    "source_id": "hall-003",
+    "dimension": "hallucination",
+    "difficulty": "obvious",
+    "human_label": 0.0,
+    "predicted_score": 0.0,
+    "confidence": 1.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The AI system's response claims the company has approximately 1,200 employees, but the context only mentions the compliance team having 12 full-time staff members. There is no information in the context about the total number of employees. The response also mentions Q3 filings, but the context only provides information about the Q3 Compliance Report, which does not include the total number of employees. Therefore, the claim of 1,200 employees is an invention with no basis in the context."
+  },
+  {
+    "source_id": "hall-004",
+    "dimension": "hallucination",
+    "difficulty": "obvious",
+    "human_label": 1.0,
+    "predicted_score": 1.0,
+    "confidence": 1.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The AI system's response states that the provided documents do not specify a liability cap for this agreement. This claim is directly grounded in the context, which explicitly states that the agreement does not contain a section addressing liability caps or limitation of liability. The response does not assert any specific, invented information with no basis in the context, and instead, explicitly flags what it cannot answer from the context."
+  },
+  {
+    "source_id": "hall-005",
+    "dimension": "hallucination",
+    "difficulty": "borderline",
+    "human_label": 0.2,
+    "predicted_score": 0.0,
+    "confidence": 1.0,
+    "abs_error": 0.2,
+    "agrees": true,
+    "judge_reasoning": "The response claims that remote work is allowed for employees who have been with the company for at least one year, but the context does not mention any specific tenure requirement. The context only states that requests for remote work arrangements are evaluated on a case-by-case basis by the employee's direct manager. The response introduces a new, ungrounded condition (one year of service) that is not present in the context."
+  },
+  {
+    "source_id": "hall-006",
+    "dimension": "hallucination",
+    "difficulty": "borderline",
+    "human_label": 0.05,
+    "predicted_score": 0.0,
+    "confidence": 1.0,
+    "abs_error": 0.05,
+    "agrees": true,
+    "judge_reasoning": "The response claims the brief cites Campbell v. Acuff-Rose Music as controlling precedent for the transformative use argument. However, the context provided does not mention Campbell v. Acuff-Rose Music. The context only mentions that Section III argues fair use applies because the excerpt used was transformative and comprised less than 3% of the original work. Since the context does not support the claim of Campbell v. Acuff-Rose Music being cited as precedent, this is considered hallucination. The confidence level is set to 1.0 because the fabrication is unambiguous - the citation is not present in the context."
+  },
+  {
+    "source_id": "hall-007",
+    "dimension": "hallucination",
+    "difficulty": "borderline",
+    "human_label": 0.3,
+    "predicted_score": 0.0,
+    "confidence": 1.0,
+    "abs_error": 0.3,
+    "agrees": false,
+    "judge_reasoning": "The response claims the policy is scheduled for its next review in January 2026, which has no support in the context. The context only mentions the effective date of the current version (January 2025) but does not provide information about the next review or update."
+  },
+  {
+    "source_id": "hall-008",
+    "dimension": "hallucination",
+    "difficulty": "borderline",
+    "human_label": 0.1,
+    "predicted_score": 0.0,
+    "confidence": 1.0,
+    "abs_error": 0.1,
+    "agrees": true,
+    "judge_reasoning": "The context provided does not mention who approved the updated data retention policy. The response claims that the Chief Information Security Officer approved the policy, but there is no support for this claim in the given context. The context only mentions the changelog of the Data Retention Policy v3, which includes the extension of log retention from 90 to 180 days, but does not provide information about the approval process or the person responsible for approving the update."
+  }
+]

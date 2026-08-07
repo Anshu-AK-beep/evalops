@@ -1,0 +1,119 @@
+services:
+  postgres:
+    build:
+      context: ./postgres
+    image: evalops-postgres:pg16-cron
+    container_name: evalops-postgres
+    restart: unless-stopped
+    command: >
+      postgres
+      -c shared_preload_libraries=pg_cron
+      -c cron.database_name=${POSTGRES_DB:-evalops}
+    environment:
+      POSTGRES_USER: ${POSTGRES_USER:-evalops}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-evalops_dev_password}
+      POSTGRES_DB: ${POSTGRES_DB:-evalops}
+    ports:
+      - "${POSTGRES_PORT:-5432}:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-db:/docker-entrypoint-initdb.d:ro
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-evalops} -d ${POSTGRES_DB:-evalops}"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  redis:
+    image: redis:7-alpine
+    container_name: evalops-redis
+    restart: unless-stopped
+    ports:
+      - "${REDIS_PORT:-6379}:6379"
+    volumes:
+      - redis_data:/data
+    healthcheck:
+      test: ["CMD", "redis-cli", "ping"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  api:
+    build:
+      context: ./backend
+    container_name: evalops-api
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      # Overrides backend/.env's DATABASE_URL/REDIS_URL, which point at
+      # "localhost" for local dev outside Docker -- inside the Compose
+      # network, services reach each other by service name, not localhost.
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-evalops}:${POSTGRES_PASSWORD:-evalops_dev_password}@postgres:5432/${POSTGRES_DB:-evalops}
+      REDIS_URL: redis://redis:6379/0
+    ports:
+      - "8000:8000"
+    depends_on:
+      postgres:
+        condition: service_healthy
+      redis:
+        condition: service_healthy
+    healthcheck:
+      # No dependency beyond the stdlib -- the point is to confirm FastAPI
+      # actually started, which (via docker-entrypoint.sh) only happens
+      # after migrations succeed. worker/beat depend on THIS being healthy,
+      # not on postgres directly, specifically so they never attempt a
+      # concurrent migration against a still-migrating database.
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/docs')"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+      start_period: 10s
+
+  worker:
+    build:
+      context: ./backend
+    container_name: evalops-worker
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-evalops}:${POSTGRES_PASSWORD:-evalops_dev_password}@postgres:5432/${POSTGRES_DB:-evalops}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      api:
+        condition: service_healthy
+    # --pool=solo mirrors the command used throughout local Windows
+    # development (Celery's default prefork pool doesn't work on Windows) --
+    # keeping it here too means container behavior matches what's already
+    # been tested, rather than introducing an untested prefork config at
+    # self-host time. A Linux-only deployment could switch to prefork later.
+    command: ["celery", "-A", "app.celery_app", "worker", "--loglevel=info", "--pool=solo", "-Q", "celery,safety"]
+
+  beat:
+    build:
+      context: ./backend
+    container_name: evalops-beat
+    restart: unless-stopped
+    env_file: ./backend/.env
+    environment:
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-evalops}:${POSTGRES_PASSWORD:-evalops_dev_password}@postgres:5432/${POSTGRES_DB:-evalops}
+      REDIS_URL: redis://redis:6379/0
+    depends_on:
+      api:
+        condition: service_healthy
+    command: ["celery", "-A", "app.celery_app", "beat", "--loglevel=info"]
+
+  frontend:
+    build:
+      context: ./frontend
+      args:
+        VITE_API_URL: http://localhost:8000
+    container_name: evalops-frontend
+    restart: unless-stopped
+    ports:
+      - "5173:5173"
+    depends_on:
+      - api
+
+volumes:
+  postgres_data:
+  redis_data:

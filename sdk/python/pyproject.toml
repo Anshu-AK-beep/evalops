@@ -1,0 +1,13 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "evalops"
+version = "0.1.0"
+description = "Lightweight instrumentation SDK for the EvalOps LLM evaluation pipeline"
+requires-python = ">=3.9"
+dependencies = ["requests>=2.31"]
+
+[tool.setuptools.packages.find]
+include = ["evalops*"]
