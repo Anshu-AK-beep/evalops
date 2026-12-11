@@ -8,7 +8,9 @@ from sqlalchemy.orm import selectinload
 
 from app.analytics import get_flagged_traces, get_model_comparison, get_radar_data, get_trend_data
 from app.database import get_db
+from app.judge.client import RateLimitedGroqClient
 from app.models import Trace
+from app.safety_gate import score_and_gate_safety
 from app.schemas import (
     FlaggedTraceOut,
     ModelComparisonRow,
@@ -18,9 +20,13 @@ from app.schemas import (
     TraceOut,
     TrendPoint,
 )
-from app.tasks import score_safety_task, score_trace_task
+from app.scoring import score_trace
 
 app = FastAPI(title="EvalOps API")
+
+# BASELINE ONLY (branch bench/sync-baseline): scoring runs inside the request,
+# so the caller waits for every judge call. Never merge or push this branch.
+_inline_client = RateLimitedGroqClient()
 
 # Dev-scoped CORS: Vite's default dev server runs on :5173. Tightened to a
 # real allowlist (env-driven) before any actual deployment -- wildcarding
@@ -48,16 +54,15 @@ async def create_trace(
         latency_ms=payload.latency_ms,
     )
     db.add(trace)
-    # Trace must be durably committed BEFORE we enqueue -- the Celery worker
-    # runs in a separate process and needs to be able to read this row back
-    # from its own DB connection the moment it picks up the task.
     await db.commit()
     await db.refresh(trace)
 
-    task = score_trace_task.delay(str(trace.id), trace.created_at.isoformat())
-    # Dispatched separately, routed to its own queue (see celery_app.py) --
-    # deliberately not gated behind the averaged dimensions' judge calls.
-    score_safety_task.delay(str(trace.id), trace.created_at.isoformat())
+    # BASELINE ONLY: the same scoring work the Celery tasks do (four averaged
+    # dimensions plus the safety gate), done inline before responding.
+    scores, errors = await score_trace(db, _inline_client, trace)
+    await score_and_gate_safety(db, _inline_client, trace)
+    await db.commit()
+    await db.refresh(trace)
 
     return TraceCreateResponse(
         id=trace.id,
@@ -70,8 +75,8 @@ async def create_trace(
         latency_ms=trace.latency_ms,
         created_at=trace.created_at,
         scores=[],
-        task_id=task.id,
-        scoring_status="queued",
+        task_id="inline",
+        scoring_status="completed",
     )
 
 
