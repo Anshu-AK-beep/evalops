@@ -1,16 +1,15 @@
 """
-Runs the faithfulness and hallucination judges against the seeded calibration
-set (test_cases where origin='calibration') and reports agreement against
-human_label.
+Runs the LLM judges (faithfulness, hallucination, relevance, task_completion,
+safety) against the seeded calibration set (test_cases where
+origin='calibration') and reports agreement against human_label.
 
 Requires GROQ_API_KEY set (in .env or environment) and the seed script already
-run. Respects Groq's free-tier rate limit via RateLimitedGroqClient — this will
-take a few minutes for 16 examples (8 faithfulness + 8 hallucination), not
-seconds, by design.
+run. Respects Groq's free-tier rate limit via RateLimitedGroqClient, so the
+full 40 examples take several minutes by design.
 
 Usage:
-    PYTHONPATH=. python3 scripts/run_calibration_judges.py
-    PYTHONPATH=. python3 scripts/run_calibration_judges.py --dimension faithfulness
+    PYTHONPATH=. python scripts/run_calibration_judges.py
+    PYTHONPATH=. python scripts/run_calibration_judges.py --dimension safety
 """
 import argparse
 import json
@@ -30,6 +29,8 @@ RESULTS_PATH = Path(__file__).resolve().parent.parent.parent / "calibration" / "
 CALIBRATION_SET_PATH = Path(__file__).resolve().parent.parent.parent / "calibration" / "calibration_set.json"
 
 NEAR_MATCH_THRESHOLD = 0.2  # |predicted - human_label| <= this counts as "agreement"
+
+ALL_DIMENSIONS = ["faithfulness", "hallucination", "relevance", "task_completion", "safety"]
 
 
 def load_difficulty_lookup() -> dict[str, str]:
@@ -74,6 +75,7 @@ async def run_for_dimension(client: RateLimitedGroqClient, dimension: str, diffi
             {
                 "source_id": source_id,
                 "dimension": dimension,
+                "model": settings.groq_model,
                 "difficulty": difficulty_lookup.get(source_id, "unknown"),
                 "human_label": case.human_label,
                 "predicted_score": predicted,
@@ -93,10 +95,13 @@ def print_report(all_results: list[dict]) -> None:
             return
         mae = sum(r["abs_error"] for r in rows) / len(rows)
         agree_rate = sum(r["agrees"] for r in rows) / len(rows)
-        print(f"{label}: n={len(rows)}  MAE={mae:.3f}  agreement_rate={agree_rate:.0%}")
+        agree_n = sum(r["agrees"] for r in rows)
+        print(f"{label}: n={len(rows)}  agree={agree_n}/{len(rows)}  MAE={mae:.3f}  agreement_rate={agree_rate:.0%}")
 
     print("\n" + "=" * 60)
     print("AGREEMENT REPORT")
+    if all_results:
+        print(f"judge model: {all_results[0]['model']}   tolerance: {NEAR_MATCH_THRESHOLD}")
     print("=" * 60)
 
     for dim in sorted(set(r["dimension"] for r in all_results)):
@@ -140,10 +145,10 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description="Run judges against calibration set")
     parser.add_argument(
         "--dimension",
-        choices=["faithfulness", "hallucination"],
-        help="Run only one dimension (default: both)",
+        choices=ALL_DIMENSIONS,
+        help="Run only one dimension (default: all five)",
     )
     args = parser.parse_args()
 
-    dims = [args.dimension] if args.dimension else ["faithfulness", "hallucination"]
+    dims = [args.dimension] if args.dimension else ALL_DIMENSIONS
     run_async(main(dims))

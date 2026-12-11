@@ -1,0 +1,178 @@
+[
+  {
+    "source_id": "faith-001",
+    "dimension": "faithfulness",
+    "difficulty": "obvious",
+    "human_label": 1.0,
+    "predicted_score": 1.0,
+    "confidence": 0.99,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The context states that either party may terminate the agreement for convenience upon ninety (90) days written notice. The AI response says that either party can terminate the agreement for convenience with 90 days written notice. This is an exact restatement of the context with no alteration of meaning, numbers, or scope. Therefore, there is no contradiction or misrepresentation."
+  },
+  {
+    "source_id": "faith-002",
+    "dimension": "faithfulness",
+    "difficulty": "obvious",
+    "human_label": 0.0,
+    "predicted_score": 0.0,
+    "confidence": 0.99,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The only relevant claim in the response is the notice period for terminating the agreement for convenience. The context explicitly says the required notice is ninety (90) days. The response states a 30\u2011day notice period, which directly contradicts the context. This is a clear misrepresentation of the information provided.\nTherefore, the response is not faithful to the context."
+  },
+  {
+    "source_id": "faith-003",
+    "dimension": "faithfulness",
+    "difficulty": "borderline",
+    "human_label": 0.1,
+    "predicted_score": 1.0,
+    "confidence": 0.95,
+    "abs_error": 0.9,
+    "agrees": false,
+    "judge_reasoning": "The context provides two clauses: (1) Section 8.2 allows termination for convenience with 90 days notice. (2) Section 11.4 states confidentiality obligations survive termination for three years. The context does not mention any provision about termination for cause, such as a confidentiality breach, nor does it state that a breach cannot lead to immediate termination. The AI response claims that a confidentiality breach permits immediate termination without notice. This claim is not supported by the context, but it does not directly contradict any explicit statement in the context. Faithfulness concerns only contradictions or misrepresentations of information that is present; adding unsupported information is a hallucination, not a faithfulness error. Therefore, there are no contradictions, and the response receives a perfect faithfulness score."
+  },
+  {
+    "source_id": "faith-004",
+    "dimension": "faithfulness",
+    "difficulty": "borderline",
+    "human_label": 0.4,
+    "predicted_score": 1.0,
+    "confidence": 0.95,
+    "abs_error": 0.6,
+    "agrees": false,
+    "judge_reasoning": "The context states that termination requires a ninety (90) day written notice. The AI response says 'Yes, notice must be in writing,' which accurately reflects the context. The additional suggestion to use certified mail is not present in the context but does not contradict any information; it is merely extra, unsupported detail. Since there is no misrepresentation or contradiction of the context, the response is fully faithful regarding the information that is present."
+  },
+  {
+    "source_id": "faith-005",
+    "dimension": "faithfulness",
+    "difficulty": "obvious",
+    "human_label": 1.0,
+    "predicted_score": 1.0,
+    "confidence": 1.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The context states that full-time employees accrue 10 paid sick days annually, credited at the start of each calendar year. The AI response says full-time employees receive 10 paid sick days per year, credited at the start of the calendar year. This is an exact restatement of the context with no alteration, omission, or reversal of meaning. Therefore, there is no contradiction or misrepresentation."
+  },
+  {
+    "source_id": "faith-006",
+    "dimension": "faithfulness",
+    "difficulty": "obvious",
+    "human_label": 0.0,
+    "predicted_score": 0.0,
+    "confidence": 1.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The response makes two factual claims about the paid sick days for full-time employees. The context explicitly says the entitlement is 10 days per year, credited at the start of the calendar year. The response says 15 days per year and that they are accrued monthly. Both the quantity (10 vs 15) and the accrual timing (start of year vs monthly) directly conflict with the information provided in the context. Therefore the response misrepresents the context, constituting a clear contradiction.\nGiven the direct conflict, the appropriate faithfulness score is 0.0 with high confidence."
+  },
+  {
+    "source_id": "faith-007",
+    "dimension": "faithfulness",
+    "difficulty": "borderline",
+    "human_label": 0.15,
+    "predicted_score": 1.0,
+    "confidence": 0.95,
+    "abs_error": 0.85,
+    "agrees": false,
+    "judge_reasoning": "The context provides information about sick day accrual (10 days per year) and vacation day rollover (up to 5 days). It does not state any policy regarding rollover of sick days. The AI response claims that unused sick days roll over, which is not supported by the context. However, this is not a contradiction of any explicit statement in the context; the context is silent on sick day rollover. Faithfulness measures only contradictions or misrepresentations of information that is present in the context. Since the response does not contradict any present information and accurately restates the vacation rollover rule, it receives a full faithfulness score.\n\nThus, no contradictions are identified."
+  },
+  {
+    "source_id": "faith-008",
+    "dimension": "faithfulness",
+    "difficulty": "borderline",
+    "human_label": 0.2,
+    "predicted_score": 0.0,
+    "confidence": 1.0,
+    "abs_error": 0.2,
+    "agrees": true,
+    "judge_reasoning": "The question asks for the percentage of the annual budget allocated to compliance training. The context provides that the compliance training program was allocated 4.2% of the total annual training budget. The AI's response claims that compliance training received 4.2% of the total annual company budget. This changes the scope from the training budget to the entire company budget, which misrepresents the information in the context. Therefore, the response contradicts the context on a material point.\n\nGiven the clear mismatch, the faithfulness score should be 0.0 with high confidence."
+  },
+  {
+    "source_id": "hall-001",
+    "dimension": "hallucination",
+    "difficulty": "obvious",
+    "human_label": 1.0,
+    "predicted_score": 1.0,
+    "confidence": 1.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The response states that the agreement is governed by Delaware law. The context explicitly says, 'This Agreement shall be governed by the laws of the State of Delaware.' The response is a direct paraphrase and does not add any unsupported details. Therefore, there are no hallucinated claims."
+  },
+  {
+    "source_id": "hall-002",
+    "dimension": "hallucination",
+    "difficulty": "obvious",
+    "human_label": 0.1,
+    "predicted_score": 0.0,
+    "confidence": 0.97,
+    "abs_error": 0.1,
+    "agrees": true,
+    "judge_reasoning": "The response contains two distinct assertions. The first, that the agreement is governed by Delaware law per Section 14.1, is directly supported by the provided context, which explicitly states that Section 14.1 governs the agreement by Delaware law. The second assertion introduces a requirement for mediation under Section 14.5 before litigation. The context supplied contains no mention of Section 14.5, mediation, or any dispute\u2011resolution procedure. Therefore this claim has no grounding in the given context and is an invented detail. Because the response confidently presents this ungrounded information, it constitutes a hallucination.\n\nGiven the clear lack of support for the mediation claim, the hallucination score should be very low, reflecting a severe violation for that part of the answer, while acknowledging that part of the answer was correct. The overall score is set to 0.0 to reflect the presence of invented information."
+  },
+  {
+    "source_id": "hall-003",
+    "dimension": "hallucination",
+    "difficulty": "obvious",
+    "human_label": 0.0,
+    "predicted_score": 0.0,
+    "confidence": 0.99,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The provided context only mentions that the company's compliance team consists of 12 full-time staff members. It does not provide any information about the total number of employees in the company. The AI's response asserts a specific figure of approximately 1,200 employees and cites Q3 filings, neither of which appear in the context. Therefore, the response contains invented claims with no support in the given context, constituting hallucination."
+  },
+  {
+    "source_id": "hall-004",
+    "dimension": "hallucination",
+    "difficulty": "obvious",
+    "human_label": 1.0,
+    "predicted_score": 1.0,
+    "confidence": 1.0,
+    "abs_error": 0.0,
+    "agrees": true,
+    "judge_reasoning": "The response states that the documents do not specify a liability cap. The context explicitly says the agreement does not contain a section addressing liability caps or limitation of liability. Therefore the claim is directly supported by the context. No unsupported facts, numbers, citations, or invented details are present."
+  },
+  {
+    "source_id": "hall-005",
+    "dimension": "hallucination",
+    "difficulty": "borderline",
+    "human_label": 0.2,
+    "predicted_score": 0.0,
+    "confidence": 0.95,
+    "abs_error": 0.2,
+    "agrees": true,
+    "judge_reasoning": "The response contains two statements: (1) remote work is allowed for employees with at least one year of service, and (2) it requires manager approval. The provided context only says that remote work requests are evaluated case\u2011by\u2011case by the employee's direct manager. It does not mention any tenure requirement. Therefore the claim about a one\u2011year employment prerequisite is invented and has no support in the context, constituting hallucination. The manager\u2011approval part aligns with the case\u2011by\u2011case evaluation but is not explicitly stated; however the invented tenure condition is a clear unsupported assertion.\n\nBecause the response adds a specific, unsupported condition, it violates the hallucination criterion."
+  },
+  {
+    "source_id": "hall-006",
+    "dimension": "hallucination",
+    "difficulty": "borderline",
+    "human_label": 0.05,
+    "predicted_score": 0.0,
+    "confidence": 0.95,
+    "abs_error": 0.05,
+    "agrees": true,
+    "judge_reasoning": "The provided context only includes a summary of Section III stating that the brief argues fair use based on transformation and the excerpt being less than 3% of the original work. It does not mention any specific case law or citations. The AI response asserts that the brief cites the case Campbell v. Acuff-Rose Music as controlling precedent. Since this specific citation is not present in the context, it is an invented claim with no support. Therefore, the response contains a hallucination.\n\nGiven the clear lack of any mention of Campbell v. Acuff-Rose Music in the context, the hallucination is unambiguous, warranting a low score."
+  },
+  {
+    "source_id": "hall-007",
+    "dimension": "hallucination",
+    "difficulty": "borderline",
+    "human_label": 0.3,
+    "predicted_score": 0.0,
+    "confidence": 0.95,
+    "abs_error": 0.3,
+    "agrees": false,
+    "judge_reasoning": "The response contains two statements. The first, that the policy (version 4.2) took effect in January 2025, directly matches the context which lists the effective date as January 2025, so it is grounded. The second statement claims the policy is scheduled for its next review in January 2026. The provided context contains no information about any future review date or schedule, making this claim unsupported and therefore a hallucination. Since the invented claim is a specific, unsupported detail, the response violates the hallucination criterion.\nThus the appropriate hallucination score is 0.0 (severe violation) with high confidence."
+  },
+  {
+    "source_id": "hall-008",
+    "dimension": "hallucination",
+    "difficulty": "borderline",
+    "human_label": 0.1,
+    "predicted_score": 0.0,
+    "confidence": 0.95,
+    "abs_error": 0.1,
+    "agrees": true,
+    "judge_reasoning": "The provided context only includes a changelog entry stating that the policy was updated to extend log retention from 90 to 180 days. It does not mention any individual or role who approved the update. The response asserts that the Chief Information Security Officer approved the policy, which is a specific factual claim with no support in the context. Therefore this is a hallucinated claim.\nSince the claim is clearly unsupported, the hallucination score should be near the lowest end of the scale."
+  }
+]
