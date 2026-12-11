@@ -14,6 +14,10 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY requirements.txt .
 RUN pip install --no-cache-dir -r requirements.txt
 
+# kombu 5.7 needs redis-py >= 6.1, but celery[redis] 5.4.0 requires redis < 6.
+# Keep the kombu release that Celery 5.4.0 shipped with.
+RUN pip install --no-cache-dir "kombu==5.3.7"
+
 COPY . .
 
 COPY docker-entrypoint.sh /docker-entrypoint.sh
